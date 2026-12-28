@@ -25,6 +25,33 @@ Actual versions, topology, configuration, and screenshots will be documented aft
 - [ ] Analyze one alert from detection through triage and reporting
 - [ ] Document limitations, false positives, and improvements
 
+## Detection validation plan
+
+| Test | Controlled stimulus | Expected observation | Evidence to collect |
+| --- | --- | --- | --- |
+| SOC-001: Telemetry health | Generate a known test event on each enrolled endpoint | Corresponding event is searchable; timestamps and agent names agree | Sanitized raw event, agent status, timestamp comparison |
+| SOC-002: Authentication triage | Failed and successful logons using dedicated lab accounts | Windows Security 4625/4624 (where enabled), or Linux authentication logs, are available for correlation | Event fields, account and source context, timeline, rule ID if applicable |
+| SOC-003: File integrity | Create, modify and remove a harmless file in a monitored test directory | Configured file-integrity events identify changes | File hash, action, timestamp, matched alert |
+| SOC-004: Alert quality | Compare expected benign activity with a controlled anomalous sequence | Detection logic is evaluated against both cases; false positives are noted | Rule behavior, confusing signals, tuning rationale |
+
+Event channels and rules depend on the verified configuration. Detection success is not assumed simply because an agent is connected.
+
+## Analyst acceptance criteria
+
+- Record event source, UTC time, event or rule identifier and relevant sanitized fields.
+- Correlate at least two observations where available before deciding severity; state limitations when a source is absent.
+- Separate evidence of a failed login from any conclusion about compromise. Check successful logons, known account activity and surrounding time windows.
+- Publish one reproducible case report and explicitly distinguish confirmed observations from hypotheses.
+
+## Planned repository structure
+
+~~~text
+docs/             # verified topology, setup and runbooks
+detections/       # documented rules and test conditions
+incidents/        # completed analyst investigation reports
+evidence/         # sanitized, reviewed evidence only
+~~~
+
 ## Investigation report template
 
 1. Scenario and question
